@@ -130,3 +130,26 @@ Open `medclear-code-submission.html` in a browser, press **Ctrl+P**, choose **Sa
 ## Disclaimer
 
 **MedClear is for information only. Always confirm with your doctor or pharmacist.** Never use MedClear to diagnose a condition, start/stop a medicine, or change a dose. If you are worried about a medicine or have urgent symptoms, contact a qualified healthcare professional.
+
+## Evaluation
+
+The standalone evaluation measures medicine-name matching and abstention against a committed 3,000-brand openFDA snapshot. It uses seed 42 and synthetic text variants as a proxy for photo quality, not real photos. It does not evaluate the app's LLM explanations or interaction check. The snapshot makes final evaluation runs offline and reproducible.
+
+Use Node.js 22.6 or newer for the evaluation scripts, which use Node's built-in TypeScript type stripping. Run:
+
+```bash
+npm run eval:selftest
+npm run eval:dev
+npm run eval:tune
+npm run eval:final
+```
+
+`eval:tune` uses only the dev split and writes `eval/config.json`. `eval:final` reads that config, scores the held-out split, and writes `eval/results/results.json`, `eval/results/results.md`, and `eval/results/failures.json`. To refresh the public data snapshot, run `npm run eval:fetch`; that command needs network access and replaces the snapshot. See [Evaluation and limitations](docs/EVALUATION_AND_LIMITATIONS.md) for metrics, failures, and scope. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+## AI tool disclosure
+
+OpenAI Codex wrote the module, eval scripts and docs under my direction; I reviewed them.
+
+## Hackathon update
+
+Pre-existing work = everything up to tag `pre-medicine`. New work = the standalone normalizer module, `eval/`, `docs/`, and `ATTRIBUTION.md`. The module is not wired into the app. MedClear gives general information only and never replaces a doctor or pharmacist.
