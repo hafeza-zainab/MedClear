@@ -29,7 +29,10 @@ const FORM_WORDS = new Set([
   "tablet", "tablets", "tab", "tabs", "capsule", "capsules", "cap", "caps",
   "syrup", "syp", "injection", "injectable", "inj", "solution", "suspension",
   "oral", "drop", "drops", "cream", "ointment", "gel", "lotion", "spray",
-  " inhaler", "powder", " sachet", " chewable", "dispersible", "extended", "release",
+  "inhaler", "powder", "sachet", "chewable", "dispersible", "extended", "release",
+  "patch", "lozenge", "suppository", "pessary", "transdermal", "ophthalmic", "otic",
+  "vaginal", "rectal", "topical", "intravenous", "intramuscular", "nasal", "granules",
+  "elixir", "ampoule", "ampoules", "vial", "vials",
 ]);
 
 /** Normalize a printed medicine name, removing common dosage and form noise. */

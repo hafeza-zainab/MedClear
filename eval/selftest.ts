@@ -11,6 +11,7 @@ const dictionary: MedicineDictionary = {
 const options = { threshold: 0.55, margin: 0.04 };
 
 assert.equal(normalizeName("Tab. TYLENOL Extra Strength 500 mg"), "tylenol extra strength");
+assert.equal(normalizeName("Cap. Sample Inhaler 2.5 mg"), "sample");
 assert.deepEqual(matchMedicine("Tylenol Extra Strenght", dictionary, options).ingredients, ["acetaminophen"]);
 assert.equal(matchMedicine("Amoxicillin", dictionary, options).method, "exact");
 assert.deepEqual(matchMedicine("amoxicilin", dictionary, options).ingredients, ["amoxicillin"]);
@@ -25,4 +26,4 @@ assert.deepEqual(findDuplicateIngredients([
   matchMedicine("Tylenol Extra Strength", dictionary, options),
   matchMedicine("unknown", dictionary, options),
 ]), []);
-console.log("eval:selftest passed (9 cases)");
+console.log("eval:selftest passed (10 cases)");
