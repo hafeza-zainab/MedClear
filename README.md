@@ -135,6 +135,8 @@ Open `medclear-code-submission.html` in a browser, press **Ctrl+P**, choose **Sa
 
 The standalone evaluation measures medicine-name matching and abstention against a committed 3,000-brand openFDA snapshot. It uses seed 42 and synthetic text variants as a proxy for photo quality, not real photos. It does not evaluate the app's LLM explanations or interaction check. The snapshot makes final evaluation runs offline and reproducible.
 
+Latest held-out results: module 95.00% correct (95% brand-clustered CI 93.89%–96.12%), 2.09% wrong-match, and 5.74% missed-known; baseline 57.27% (CI 54.14%–60.37%), 0.34% wrong-match, and 83.66% missed-known. The held-out wrong-match rate exceeded the 2% dev constraint. MedClear gives general information only and never replaces a doctor or pharmacist.
+
 Use Node.js 22.6 or newer for the evaluation scripts, which use Node's built-in TypeScript type stripping. Run:
 
 ```bash
@@ -152,4 +154,6 @@ OpenAI Codex wrote the module, eval scripts and docs under my direction; I revie
 
 ## Hackathon update
 
-Pre-existing work = everything up to tag `pre-medicine`. New work = the standalone normalizer module, `eval/`, `docs/`, and `ATTRIBUTION.md`. The module is not wired into the app. MedClear gives general information only and never replaces a doctor or pharmacist.
+Pre-existing work = everything up to tag `pre-medicine`. New work = the standalone normalizer module, `eval/`, `docs/`, and `ATTRIBUTION.md`, followed by additive integration in the live duplicate-check route. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+The live duplicate check now uses an additive, fail-soft name matcher by default; set `ENABLE_NAME_MATCHER=false` to disable it. It uses the US openFDA snapshot and may add a false duplicate alert. MedClear gives general information only and never replaces a doctor or pharmacist.

@@ -18,18 +18,18 @@
   },
   "snapshotDate": "2026-11-26T09:45:36.178Z",
   "snapshotBrands": 3000,
-  "gitCommit": "7fbb1a3342b0326ef572d9b02d3391562b78c008",
-  "runDate": "2026-11-26T10:18:13.473Z",
+  "gitCommit": "40a4fe5487eab5efdd28b0fc404564cb5aa8cd8e",
+  "runDate": "2026-11-26T12:06:13.251Z",
   "headline": {
     "moduleCorrectDecisionRate": 0.9500372856077554,
     "module95PercentBootstrapCI": [
-      0.9414615958240119,
-      0.9578672632363907
+      0.9388516032811335,
+      0.9612229679343773
     ],
     "baselineCorrectDecisionRate": 0.5727069351230425,
     "baseline95PercentBootstrapCI": [
-      0.5536912751677853,
-      0.5920954511558538
+      0.5413870246085011,
+      0.6036539895600298
     ]
   },
   "module": {
@@ -47,6 +47,8 @@
     "missedRateAmongKnown": 0.8366445916114791
   },
   "ciResamples": 1000,
+  "bootstrapUnit": "brand clusters; all variants for each sampled brand move together",
+  "wrongMatchesOnIngredientAliasInputs": 20,
   "wrongMatchDefinition": "Any non-null ingredient set that differs from the expected set, including any assertion for an unknown held-out brand.",
   "missedDefinition": "Abstention on a held-out-known brand; denominator is held-out-known records."
 }
