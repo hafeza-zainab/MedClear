@@ -170,7 +170,13 @@ export function summarize(rows: ScoredRecord[]) {
 
 export function bootstrapCI(rows: ScoredRecord[], seed = SEED, resamples = 1000): [number, number] {
   if (!rows.length) return [0, 0];
-  const correct = rows.map((row) => row.correct ? 1 : 0);
+  const clusters = new Map<string, number[]>();
+  for (const row of rows) {
+    const values = clusters.get(row.record.brand) ?? [];
+    values.push(row.correct ? 1 : 0);
+    clusters.set(row.record.brand, values);
+  }
+  const brandClusters = [...clusters.values()];
   let state = (seed ^ 0xa5a5a5a5) >>> 0;
   const random = () => {
     state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
@@ -179,8 +185,13 @@ export function bootstrapCI(rows: ScoredRecord[], seed = SEED, resamples = 1000)
   const samples: number[] = [];
   for (let sample = 0; sample < resamples; sample += 1) {
     let sum = 0;
-    for (let i = 0; i < correct.length; i += 1) sum += correct[Math.floor(random() * correct.length)];
-    samples.push(sum / correct.length);
+    let recordCount = 0;
+    for (let i = 0; i < brandClusters.length; i += 1) {
+      const cluster = brandClusters[Math.floor(random() * brandClusters.length)];
+      sum += cluster.reduce((clusterSum, correct) => clusterSum + correct, 0);
+      recordCount += cluster.length;
+    }
+    samples.push(recordCount ? sum / recordCount : 0);
   }
   samples.sort((a, b) => a - b);
   return [samples[Math.floor(0.025 * resamples)], samples[Math.min(resamples - 1, Math.floor(0.975 * resamples))]];
