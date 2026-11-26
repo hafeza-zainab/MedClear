@@ -7,7 +7,12 @@
     "build": "node scripts/check-narration-manifest.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
-    "verify:audio": "node scripts/verify-audio.mjs"
+    "verify:audio": "node scripts/verify-audio.mjs",
+    "eval:selftest": "node --experimental-strip-types eval/selftest.ts",
+    "eval:fetch": "node --experimental-strip-types eval/fetch_openfda.ts",
+    "eval:dev": "node --experimental-strip-types eval/run_dev.ts",
+    "eval:tune": "node --experimental-strip-types eval/tune.ts",
+    "eval:final": "node --experimental-strip-types eval/run_final.ts"
   },
   "dependencies": {
     "next": "15.5.6",
