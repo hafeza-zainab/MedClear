@@ -6,14 +6,14 @@
   "tunedOn": "dev",
   "devRecords": 1248,
   "devBrands": 416,
-  "devUnknownBrands": 207,
+  "devUnknownBrands": 203,
   "devSummary": {
     "count": 1248,
-    "correct": 1198,
-    "correctRate": 0.9599358974358975,
+    "correct": 1196,
+    "correctRate": 0.9583333333333334,
     "wrong": 20,
     "wrongRate": 0.016025641025641024,
-    "missed": 30,
-    "missedRate": 0.04784688995215311
+    "missed": 32,
+    "missedRate": 0.050078247261345854
   }
 }
