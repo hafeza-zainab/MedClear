@@ -1,4 +1,4 @@
-/** Standalone, deterministic medicine-name matcher. It is not wired into MedClear. */
+/** Deterministic medicine-name matching and duplicate-detection utilities. */
 
 export type MatchMethod = "exact" | "fuzzy" | "abstain";
 
@@ -22,6 +22,14 @@ export type DuplicateIngredient = {
   ingredient: string;
   medicineIndexes: number[];
 };
+
+export type LlmDuplicateIngredient = {
+  ingredient: string;
+  medicines: string[];
+  explanation: string;
+};
+
+export type NamedMedicine = { name: string };
 
 const PREFIX_PATTERN = /^(?:(?:tab(?:let)?|cap(?:sule)?|syp(?:up)?|inj(?:ection)?)\.?\s+)+/i;
 const STRENGTH_PATTERN = /\b\d+(?:\.\d+)?\s*(?:mcg|μg|µg|mg|g|kg|ml|mL|l|iu|units?|%)(?:\s*\/\s*\d+(?:\.\d+)?\s*(?:mcg|μg|µg|mg|g|ml|mL|l|iu|units?))?\b/gi;
@@ -47,6 +55,22 @@ export function normalizeName(raw: string): string {
     .filter((word) => word && !FORM_WORDS.has(word))
     .join(" ")
     .trim();
+}
+
+/** Build a full snapshot dictionary with normalized brand and generic aliases. */
+export function buildMedicineDictionary(brands: Record<string, string[]>): MedicineDictionary {
+  const dictionary: MedicineDictionary = {};
+  const genericAliases = new Set<string>();
+  for (const [brand, ingredients] of Object.entries(brands)) {
+    const normalizedBrand = normalizeName(brand);
+    const normalizedIngredients = [...new Set(ingredients.map(normalizeName).filter(Boolean))].sort();
+    if (normalizedBrand && normalizedIngredients.length) dictionary[normalizedBrand] = normalizedIngredients;
+    for (const ingredient of normalizedIngredients) genericAliases.add(ingredient);
+  }
+  for (const alias of genericAliases) {
+    if (!Object.hasOwn(dictionary, alias)) dictionary[alias] = [alias];
+  }
+  return dictionary;
 }
 
 function trigrams(value: string): string[] {
