@@ -137,14 +137,17 @@ The standalone evaluation measures medicine-name matching and abstention against
 
 Latest held-out results: module 95.00% correct (95% brand-clustered CI 93.89%–96.12%), 2.09% wrong-match, and 5.74% missed-known; baseline 57.27% (CI 54.14%–60.37%), 0.34% wrong-match, and 83.66% missed-known. The held-out wrong-match rate exceeded the 2% dev constraint. MedClear gives general information only and never replaces a doctor or pharmacist.
 
-Use Node.js 22.6 or newer for the evaluation scripts, which use Node's built-in TypeScript type stripping. Run:
+The eval scripts run with `node --experimental-strip-types`, which requires Node 22.6 or newer. Tested on Node v24.22.1 on Windows PowerShell; a `MODULE_TYPELESS_PACKAGE_JSON` warning is printed and is harmless. Run:
 
 ```bash
 npm run eval:selftest
 npm run eval:dev
 npm run eval:tune
 npm run eval:final
+npm run eval:demo
 ```
+
+`eval:demo` shows a hand-typed illustrative example and is not evidence of evaluation performance. MedClear gives general information only and never replaces a doctor or pharmacist.
 
 `eval:tune` uses only the dev split and writes `eval/config.json`. `eval:final` reads that config, scores the held-out split, and writes `eval/results/results.json`, `eval/results/results.md`, and `eval/results/failures.json`. To refresh the public data snapshot, run `npm run eval:fetch`; that command needs network access and replaces the snapshot. See [Evaluation and limitations](docs/EVALUATION_AND_LIMITATIONS.md) for metrics, failures, and scope. MedClear gives general information only and never replaces a doctor or pharmacist.
 
