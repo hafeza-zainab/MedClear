@@ -9,7 +9,7 @@ MedClear gives general information only and never replaces a doctor or pharmacis
 - Config: threshold 0.9, margin 0.25; seed 42; 1,000 bootstrap resamples.
 - Alias collisions: 20 of 56 wrong-match inputs normalized exactly to an ingredient/generic-name alias (post-hoc; no reclassification).
 - Held-out records: 2682 (1359 known and 1323 unknown); snapshot brands: 3000; fetched 2026-11-26T09:45:36.178Z.
-- Git commit: `40a4fe5487eab5efdd28b0fc404564cb5aa8cd8e`; run date: 2026-11-26T12:06:13.251Z.
+- Git commit: `6ba22e3be63cb41473201bd2188b30f8cb6fe71b`; run date: 2026-11-28T14:56:04.469Z.
 
 The 95% confidence intervals use a seeded, brand-clustered bootstrap: each sampled brand carries all of its variants together. Wrong-match rate counts an incorrect asserted ingredient set, including any asserted set on an unknown held-out brand. Missed rate counts abstentions on held-out-known records. The synthetic variants are a proxy for photo quality, not real photos.
 

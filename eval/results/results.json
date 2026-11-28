@@ -18,8 +18,8 @@
   },
   "snapshotDate": "2026-11-26T09:45:36.178Z",
   "snapshotBrands": 3000,
-  "gitCommit": "40a4fe5487eab5efdd28b0fc404564cb5aa8cd8e",
-  "runDate": "2026-11-26T12:06:13.251Z",
+  "gitCommit": "6ba22e3be63cb41473201bd2188b30f8cb6fe71b",
+  "runDate": "2026-11-28T14:56:04.469Z",
   "headline": {
     "moduleCorrectDecisionRate": 0.9500372856077554,
     "module95PercentBootstrapCI": [
