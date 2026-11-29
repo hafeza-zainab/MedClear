@@ -1,3 +1,26 @@
+## AI for Medicine hackathon: summary
+
+MedClear provides plain-language prescription information in English, Spanish, and French; it gives general information only and never replaces a doctor or pharmacist.
+
+| System | Correct decisions (95% CI) | Wrong-match rate | Missed-known rate |
+| --- | ---: | ---: | ---: |
+| Normalizer module | 95.00% (2,548/2,682; 93.89%–96.12%) | 2.09% (56/2,682) | 5.74% (78/1,359) |
+| Exact lowercased, trimmed baseline | 57.27% (1,536/2,682; 54.14%–60.37%) | 0.34% (9/2,682) | 83.66% (1,137/1,359) |
+
+The held-out wrong-match rate of 2.09% exceeded the 2% dev ceiling.
+
+Not evaluated: real prescription photos, the app's languages, the LLM, the interaction check, or the integrated `/api/check` route.
+
+Rerun from the repository root after installing dependencies:
+
+```bash
+npm install
+npm run eval:selftest
+npm run eval:final
+```
+
+Read [Evaluation and limitations](docs/EVALUATION_AND_LIMITATIONS.md) and [Attribution](ATTRIBUTION.md). Pre-existing work is marked by the [`pre-medicine` tag](https://github.com/hafeza-zainab/MedClear/tree/pre-medicine).
+
 # MedClear
 
 MedClear is a hackathon project for the **AI x Healthcare** theme. It helps people understand visible information on a prescription or medicine package, review a simple daily plan, and identify questions they may want to ask a pharmacist.
