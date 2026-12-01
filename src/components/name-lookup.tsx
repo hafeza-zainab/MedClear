@@ -35,7 +35,7 @@ export default function NameLookup() {
         body: JSON.stringify({ names }),
       });
       const payload = await response.json();
-      if (!response.ok) {
+      if (response.status < 200 || response.status >= 300) {
         setError(typeof payload?.error === "string" ? payload.error : copy.requestFailed);
         return;
       }
