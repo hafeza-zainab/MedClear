@@ -4,7 +4,7 @@ MedClear gives general information only and never replaces a doctor or pharmacis
 
 ## Name lookup
 
-The landing page includes a provider-free typed name lookup for two to six medicine names. It wraps the unchanged `matchMedicine` and `findDuplicateIngredients` functions with the full openFDA snapshot dictionary and unchanged `eval/config.json` parameters. It makes no LLM or third-party request and stores no names. The dictionary is a sample of 3,000 US brand names plus ingredient names; many common names may not be recognized. A not-recognized result means the name is unknown to this dictionary, and the duplicate check is marked incomplete when any name is not recognized. The UI itself has not been evaluated. Spanish and French feature strings were AI-written and have not been reviewed. MedClear gives general information only and never replaces a doctor or pharmacist.
+The landing page includes a provider-free typed name lookup for two to six medicine names. It wraps the unchanged `matchMedicine` and `findDuplicateIngredients` functions with the full openFDA snapshot dictionary and unchanged `eval/config.json` parameters. It makes no LLM or third-party request and stores no names. The dictionary is a sample of 3,000 US brand names plus ingredient names; many common names may not be recognized. A not-recognized result means the name is unknown to this dictionary, and the duplicate check is marked incomplete when any name is not recognized. The UI itself has not been evaluated. The Spanish and French strings for the name lookup were written with AI and reviewed by a second AI model; they have not been reviewed by native speakers. MedClear gives general information only and never replaces a doctor or pharmacist.
 
 ## What was evaluated
 
