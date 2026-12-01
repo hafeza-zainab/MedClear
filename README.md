@@ -19,6 +19,8 @@ npm run eval:selftest
 npm run eval:final
 ```
 
+Local route integration: run `npm run build` then `npm run eval:integration` to exercise `/api/check` against a local provider-contract stub; it does not verify the live LLM. MedClear gives general information only and never replaces a doctor or pharmacist.
+
 Read [Evaluation and limitations](docs/EVALUATION_AND_LIMITATIONS.md) and [Attribution](ATTRIBUTION.md). Pre-existing work is marked by the [`pre-medicine` tag](https://github.com/hafeza-zainab/MedClear/tree/pre-medicine).
 
 # MedClear

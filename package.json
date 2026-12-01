@@ -13,7 +13,8 @@
     "eval:dev": "node --experimental-strip-types eval/run_dev.ts",
     "eval:tune": "node --experimental-strip-types eval/tune.ts",
     "eval:final": "node --experimental-strip-types eval/run_final.ts",
-    "eval:demo": "node --experimental-strip-types eval/demo_match.ts"
+    "eval:demo": "node --experimental-strip-types eval/demo_match.ts",
+    "eval:integration": "node eval/integration_check.mjs"
   },
   "dependencies": {
     "next": "15.5.6",
