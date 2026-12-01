@@ -98,6 +98,10 @@ MedClear accepts a photo and asks a vision-capable language model to extract onl
 
 Analysis requests use up to 40 seconds per upstream call and a 70-second total budget. Render web services support long-running HTTP responses (up to 100 minutes), so Render's proxy timeout is not shorter than this route budget. The request logs show the model, resized image byte count, elapsed time, finish reason, and timeout status; they never include the API key or image bytes.
 
+## Name lookup
+
+The landing page has a provider-free name lookup for two to six typed medicine names. It uses no LLM, makes no third-party request, and does not store the names. Its API wraps the same `matchMedicine` and `findDuplicateIngredients` functions, full openFDA snapshot dictionary, and unchanged threshold and margin used by the evaluated matcher. The dictionary is a sample of 3,000 US brand names plus ingredient names, so many common names may not be recognized. The UI itself has not been evaluated. Spanish and French feature strings were AI-written and have not been reviewed. MedClear gives general information only and never replaces a doctor or pharmacist.
+
 The routes call `{LLM_BASE_URL}/chat/completions`. Image input uses the OpenAI-compatible `image_url` content format with a base64 data URL. `LLM_BASE_URL` and `LLM_MODEL` are required; the server fails at startup with a clear error if either is missing.
 
 To diagnose the analyze request locally, start `npm run dev` and in another terminal run `node scripts/test-analyze-route.mjs`. The script sends the fictional JPEG at `scripts/fixtures/test-prescription.jpg` and prints the parsed medicine count on success. On upstream failures it prints only the sanitized status and response body; route diagnostics are enabled only in development.
