@@ -190,6 +190,40 @@ async def generate_name_tests(edge_tts, voice: str) -> None:
         print(f"{variant}: {output.resolve()}")
 
 
+async def generate_scene_11_wav(edge_tts) -> None:
+    scenes = json.loads(SCENES_FILE.read_text(encoding="utf-8"))
+    scene = next((item for item in scenes if item.get("id") == "scene_11"), None)
+    if not scene or not scene.get("speech"):
+        raise SystemExit("scene_11 with speech text was not found in demo-scenes.json.")
+    if scene.get("caption") != scene["speech"]:
+        raise SystemExit("scene_11 caption and speech must match exactly.")
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    mp3_output = OUTPUT_DIR / "scene_11.trimmed.mp3"
+    wav_output = OUTPUT_DIR / "scene_11.wav"
+    await generate_clip(edge_tts, prepare_speech(scene["speech"]), VOICE, mp3_output)
+    try:
+        import imageio_ffmpeg
+    except ModuleNotFoundError as error:
+        mp3_output.unlink(missing_ok=True)
+        raise SystemExit("imageio-ffmpeg is missing. Install it with `pip install -r requirements-dev.txt`.") from error
+    command = [
+        imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(mp3_output), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav_output),
+    ]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        wav_output.unlink(missing_ok=True)
+        raise SystemExit(f"Could not convert scene_11.wav: {error}") from error
+    finally:
+        mp3_output.unlink(missing_ok=True)
+    if result.returncode != 0:
+        wav_output.unlink(missing_ok=True)
+        raise SystemExit(f"Could not convert scene_11.wav: {result.stderr.strip() or 'ffmpeg failed'}")
+    print(f"Created {wav_output.relative_to(ROOT)} using {VOICE} at {RATE}.")
+
+
 async def generate_scenes(edge_tts, force: bool, voice: str, overwrite_external: bool) -> None:
     scenes = load_scenes()
     previous = load_manifest().get("scenes", {})
@@ -240,16 +274,20 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="Regenerate every scene MP3.")
     parser.add_argument("--sample", action="store_true", help="Generate one short clip in three comparison voices.")
     parser.add_argument("--test-name", action="store_true", help="Generate name-pronunciation comparison clips in the current voice.")
+    parser.add_argument("--scene-11-only", action="store_true", help="Generate only scene_11.wav; leave every existing scene file untouched.")
     parser.add_argument("--voice", default=VOICE, help=f"Voice for scene generation and --test-name (default: {VOICE}).")
     parser.add_argument("--overwrite-external", action="store_true", help="Allow replacing existing scene MP3s while NARRATION_SOURCE=external.")
     args = parser.parse_args()
     edge_tts = load_edge_tts()
-    if args.sample and args.test_name:
-        parser.error("Use either --sample or --test-name, not both.")
+    if sum((args.sample, args.test_name, args.scene_11_only)) > 1:
+        parser.error("Use only one of --sample, --test-name, or --scene-11-only.")
     if args.test_name:
         asyncio.run(generate_name_tests(edge_tts, args.voice))
     elif args.sample:
         asyncio.run(generate_sample(edge_tts))
+    elif args.scene_11_only:
+        check_internet()
+        asyncio.run(generate_scene_11_wav(edge_tts))
     else:
         asyncio.run(generate_scenes(edge_tts, args.force, args.voice, args.overwrite_external))
 

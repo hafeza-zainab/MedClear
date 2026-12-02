@@ -108,7 +108,7 @@ To diagnose the analyze request locally, start `npm run dev` and in another term
 
 ## Narrated demo audio
 
-The demo captions and narration script share `src/data/demo-scenes.json`. Narration is English only; the language scene shows localized on-screen text without speaking it. The default `NARRATION_SOURCE=external` mode uses the audio files in `public/audio/` and skips generated-audio manifest checks during builds. For each scene, the tour tries `scene_01.mp3` through `scene_10.mp3`, then the matching `.m4a`, then `.wav`. Keep the two-digit scene names so they match the scene IDs. Audio URLs include a version query to bust browser and CDN caches. The supplied external scene audio is committed with the app, so watching the demo needs neither Python nor an internet connection.
+The demo captions and narration script share `src/data/demo-scenes.json`. Narration is English only; the language scene shows localized on-screen text without speaking it. The default `NARRATION_SOURCE=external` mode uses the audio files in `public/audio/` and skips generated-audio manifest checks during builds. For each scene, the tour tries `<scene-id>.mp3`, then `<scene-id>.m4a`, then `<scene-id>.wav`. Keep the two-digit scene names so they match the scene IDs. Audio URLs include a version query to bust browser and CDN caches. The supplied external scene audio is committed with the app, so watching the demo needs neither Python nor an internet connection. Scene 11 adds a narrated name-lookup example, generated with the existing `edge-tts` script and voice; see [`ATTRIBUTION.md`](ATTRIBUTION.md) for provenance.
 
 To generate or update the narration MP3s, use Python and install the development-only dependency:
 

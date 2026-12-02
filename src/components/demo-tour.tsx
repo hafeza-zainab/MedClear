@@ -15,7 +15,7 @@ const AUDIO_SOURCES = [
 ] as const;
 const TOUR_KEY = "medclear-demo-tour-state";
 const MUTE_KEY = "medclear-demo-muted";
-const NO_AUDIO_FALLBACK_MS = [2200, 1700, 1200, 2000, 1500, 2200, 1700, 1700, 2200, 2000];
+const NO_AUDIO_FALLBACK_MS = [2200, 9000, 1700, 1200, 2000, 1500, 2200, 1700, 1700, 2200, 2000];
 const TOUR_STORAGE_KEYS = ["medclear-analysis", "medclear-demo"] as const;
 
 type Scene = (typeof scenes)[number];
@@ -243,6 +243,13 @@ export default function DemoTour() {
     if (sceneId === "scene_01") {
       focusOn(await waitFor('[data-tour="landing-hero"]', signal));
       focusOn(await waitFor('[data-tour="landing-disclaimer"]', signal));
+    } else if (sceneId === "scene_11") {
+      router.push("/");
+      focusOn(await waitFor("#name-lookup-title", signal));
+      click(await waitFor(".name-lookup-examples button:first-child", signal));
+      focusOn(await waitFor("#name-lookup-names", signal));
+      click(await waitFor(".name-lookup-submit", signal));
+      focusOn(await waitFor(".name-lookup-warning", signal));
     } else if (sceneId === "scene_02") {
       router.push("/scan");
       focusOn(await waitFor('[data-tour="scan-preview"]', signal));
