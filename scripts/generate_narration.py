@@ -201,7 +201,8 @@ async def generate_scene_11_wav(edge_tts) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     mp3_output = OUTPUT_DIR / "scene_11.trimmed.mp3"
     wav_output = OUTPUT_DIR / "scene_11.wav"
-    await generate_clip(edge_tts, prepare_speech(scene["speech"]), VOICE, mp3_output)
+    scene_11_voice = "en-IN-NeerjaNeural"
+    await generate_clip(edge_tts, prepare_speech(scene["speech"]), scene_11_voice, mp3_output)
     try:
         import imageio_ffmpeg
     except ModuleNotFoundError as error:
@@ -221,7 +222,7 @@ async def generate_scene_11_wav(edge_tts) -> None:
     if result.returncode != 0:
         wav_output.unlink(missing_ok=True)
         raise SystemExit(f"Could not convert scene_11.wav: {result.stderr.strip() or 'ffmpeg failed'}")
-    print(f"Created {wav_output.relative_to(ROOT)} using {VOICE} at {RATE}.")
+    print(f"Created {wav_output.relative_to(ROOT)} using {scene_11_voice} at {RATE}.")
 
 
 async def generate_scenes(edge_tts, force: bool, voice: str, overwrite_external: bool) -> None:
