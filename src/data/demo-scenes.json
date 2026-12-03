@@ -5,6 +5,11 @@
     "speech": "MedClear helps explain medicine instructions that can be hard to read. Use it for information, and always confirm details with your doctor. It cannot replace care from a trained health professional."
   },
   {
+    "id": "scene_11",
+    "caption": "The name lookup shows active ingredients from medicine names. These two sample names share acetaminophen. This is not a safety check; ask your pharmacist.",
+    "speech": "The name lookup shows active ingredients from medicine names. These two sample names share acetaminophen. This is not a safety check; ask your pharmacist."
+  },
+  {
     "id": "scene_02",
     "caption": "Choose a clear photo, or take one with your camera. Check the preview carefully before asking the app to read the instructions for you.",
     "speech": "Choose a clear photo, or take one with your camera. Check the preview carefully before asking the app to read the instructions for you."

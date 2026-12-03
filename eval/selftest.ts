@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { augmentDuplicates } from "../src/lib/normalizer/augmentDuplicates.ts";
 import { buildMedicineDictionary, findDuplicateIngredients, matchMedicine, normalizeName, type MedicineDictionary } from "../src/lib/normalizer/index.ts";
+import { handleNameLookup } from "../src/lib/name-lookup-handler.ts";
 
 const dictionary: MedicineDictionary = {
   "tylenol extra strength": ["acetaminophen"],
@@ -83,6 +84,35 @@ const sample = JSON.parse(await readFile(new URL("../src/data/sample-analysis.js
   safety: { duplicate_ingredients: unknown[] };
 };
 const fullDictionary = buildMedicineDictionary(snapshot.brands);
+const evalConfig = JSON.parse(await readFile(new URL("./config.json", import.meta.url), "utf8")) as { threshold: number; margin: number };
+const exactLookup = handleNameLookup({ names: [
+  "Tylenol Extra Strength Caplet",
+  "Theraflu ExpressMax Severe Cold and Flu Caplets",
+] }, true, fullDictionary, evalConfig);
+assert.equal(exactLookup.statusCode, 200);
+assert.deepEqual((exactLookup.body as { sharedIngredients: Array<{ ingredient: string }> }).sharedIngredients.map(({ ingredient }) => ingredient), ["acetaminophen"]);
+
+const fuzzyLookup = handleNameLookup({ names: [
+  "Tylennol Extra Strength Caplet",
+  "Theraflu ExpressMax Severe Cold and Flu Caplets",
+] }, true, fullDictionary, evalConfig);
+assert.equal(fuzzyLookup.statusCode, 200);
+assert.equal((fuzzyLookup.body as { results: Array<{ method: string; matchedName: string }> }).results[0].method, "fuzzy");
+assert.equal((fuzzyLookup.body as { results: Array<{ matchedName: string }> }).results[0].matchedName, "tylenol extra strength caplet");
+assert.deepEqual((fuzzyLookup.body as { sharedIngredients: Array<{ ingredient: string }> }).sharedIngredients.map(({ ingredient }) => ingredient), ["acetaminophen"]);
+
+const unknownLookup = handleNameLookup({ names: [
+  "Tylennol",
+  "Theraflu ExpressMax Severe Cold and Flu Caplets",
+] }, true, fullDictionary, evalConfig);
+assert.equal(unknownLookup.statusCode, 200);
+assert.equal((unknownLookup.body as { results: Array<{ status: string }> }).results[0].status, "not_recognized");
+assert.equal((unknownLookup.body as { complete: boolean }).complete, false);
+
+assert.equal(handleNameLookup({ names: ["Tylenol"] }, true, fullDictionary, evalConfig).statusCode, 400);
+assert.equal(handleNameLookup({ names: ["x".repeat(81), "Tylenol"] }, true, fullDictionary, evalConfig).statusCode, 400);
+assert.equal(handleNameLookup({ names: ["Tylenol", "Advil"] }, false, fullDictionary, evalConfig).statusCode, 503);
+
 const sampleAdditions = augmentDuplicates([], sample.analysis.medicines, fullDictionary);
 console.log(`Sample fixture already has ${sample.safety.duplicate_ingredients.length} duplicate warning(s); name matcher would add ${sampleAdditions.length} if manually run on its medicine names.`);
-console.log("eval:selftest passed (14 cases)");
+console.log("eval:selftest passed (25 checks, including name lookup handler)");

@@ -98,13 +98,17 @@ MedClear accepts a photo and asks a vision-capable language model to extract onl
 
 Analysis requests use up to 40 seconds per upstream call and a 70-second total budget. Render web services support long-running HTTP responses (up to 100 minutes), so Render's proxy timeout is not shorter than this route budget. The request logs show the model, resized image byte count, elapsed time, finish reason, and timeout status; they never include the API key or image bytes.
 
+## Name lookup
+
+The landing page has a provider-free name lookup for two to six typed medicine names. It uses no LLM, makes no third-party request, and does not store the names. Its API wraps the same `matchMedicine` and `findDuplicateIngredients` functions, full openFDA snapshot dictionary, and unchanged threshold and margin used by the evaluated matcher. The dictionary is a sample of 3,000 US brand names plus ingredient names, so many common names may not be recognized. The UI itself has not been evaluated. The Spanish and French strings for the name lookup were written with AI and reviewed by a second AI model; they have not been reviewed by native speakers. MedClear gives general information only and never replaces a doctor or pharmacist.
+
 The routes call `{LLM_BASE_URL}/chat/completions`. Image input uses the OpenAI-compatible `image_url` content format with a base64 data URL. `LLM_BASE_URL` and `LLM_MODEL` are required; the server fails at startup with a clear error if either is missing.
 
 To diagnose the analyze request locally, start `npm run dev` and in another terminal run `node scripts/test-analyze-route.mjs`. The script sends the fictional JPEG at `scripts/fixtures/test-prescription.jpg` and prints the parsed medicine count on success. On upstream failures it prints only the sanitized status and response body; route diagnostics are enabled only in development.
 
 ## Narrated demo audio
 
-The demo captions and narration script share `src/data/demo-scenes.json`. Narration is English only; the language scene shows localized on-screen text without speaking it. The default `NARRATION_SOURCE=external` mode uses the audio files in `public/audio/` and skips generated-audio manifest checks during builds. For each scene, the tour tries `scene_01.mp3` through `scene_10.mp3`, then the matching `.m4a`, then `.wav`. Keep the two-digit scene names so they match the scene IDs. Audio URLs include a version query to bust browser and CDN caches. The supplied external scene audio is committed with the app, so watching the demo needs neither Python nor an internet connection.
+The demo captions and narration script share `src/data/demo-scenes.json`. Narration is English only; the language scene shows localized on-screen text without speaking it. The default `NARRATION_SOURCE=external` mode uses the audio files in `public/audio/` and skips generated-audio manifest checks during builds. For each scene, the tour tries `<scene-id>.mp3`, then `<scene-id>.m4a`, then `<scene-id>.wav`. Keep the two-digit scene names so they match the scene IDs. Audio URLs include a version query to bust browser and CDN caches. The supplied external scene audio is committed with the app, so watching the demo needs neither Python nor an internet connection. Scene 11 adds a narrated name-lookup example, generated with the existing `edge-tts` script and voice; see [`ATTRIBUTION.md`](ATTRIBUTION.md) for provenance.
 
 To generate or update the narration MP3s, use Python and install the development-only dependency:
 
