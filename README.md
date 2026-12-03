@@ -50,7 +50,7 @@ MedClear accepts a photo and asks a vision-capable language model to extract onl
 - Daily timeline, local “Mark as taken” state, editable browser reminder times, and print/Save as PDF.
 - Cautious duplicate ingredient and common interaction review, with pharmacist questions.
 - Local sample result for a no-upload, no-analysis demonstration.
-- Ten-scene guided demo with optional local narration MP3s and mute control.
+- Twelve-scene guided demo with optional local narration audio and mute control.
 - Persistent informational disclaimer.
 
 ## Tech stack
