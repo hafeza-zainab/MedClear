@@ -262,7 +262,7 @@ export default function DemoTour() {
       focusOn(await waitFor("#name-lookup-title", signal));
       setTextareaValue(
         await waitFor("#name-lookup-names", signal),
-        "Unlisted Demo Medicine 2049\nTheraflu ExpressMax Severe Cold and Flu Caplets",
+        "Tylennol\nTheraflu ExpressMax Severe Cold and Flu Caplets",
       );
       click(await waitFor(".name-lookup-submit", signal));
       focusOn(await waitFor(".name-lookup-unrecognized", signal));
