@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "threshold": 0.9,
+  "margin": 0.25,
+  "objective": "maximize dev correct-decision rate subject to wrong-match rate <= 2%",
+  "tunedOn": "dev",
+  "devRecords": 1248,
+  "devBrands": 416,
+  "devUnknownBrands": 203,
+  "devSummary": {
+    "count": 1248,
+    "correct": 1196,
+    "correctRate": 0.9583333333333334,
+    "wrong": 20,
+    "wrongRate": 0.016025641025641024,
+    "missed": 32,
+    "missedRate": 0.050078247261345854
+  }
+}

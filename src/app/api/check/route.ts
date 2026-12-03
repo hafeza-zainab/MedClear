@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { medicineSchema, safetySchema } from "@/lib/medical";
 import { getChatCompletionsUrl, getLlmConfig, invalidModelJsonMessage, logUpstreamFailure } from "@/lib/llm";
+import { appMatchOptions, appMedicineDictionary } from "@/lib/normalizer/appDictionary";
+import { augmentDuplicates } from "@/lib/normalizer/augmentDuplicates";
 
 const requestSchema = medicineSchema.array().min(1).max(50);
 
@@ -54,6 +56,21 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       console.error("LLM returned invalid safety JSON", parsed.error.flatten());
       return NextResponse.json({ error: invalidModelJsonMessage() }, { status: 502 });
+    }
+    if (process.env.ENABLE_NAME_MATCHER?.trim().toLowerCase() !== "false") {
+      try {
+        const duplicate_ingredients = augmentDuplicates(
+          parsed.data.duplicate_ingredients,
+          validatedInput.data,
+          appMedicineDictionary,
+          appMatchOptions,
+        );
+        return NextResponse.json({ ...parsed.data, duplicate_ingredients });
+      } catch (error) {
+        console.warn("[MedClear] name matcher augmentation failed; returning LLM result unchanged", {
+          name: error instanceof Error ? error.name : "UnknownError",
+        });
+      }
     }
     return NextResponse.json(parsed.data);
   } catch (error) {

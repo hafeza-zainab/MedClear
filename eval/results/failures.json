@@ -1,0 +1,200 @@
+{
+  "top": 15,
+  "failures": [
+    {
+      "brand": "carboxymethylcellulose sodium",
+      "input": "CARBOXYMETHYLCELLULOSE SODIUM",
+      "variant": "case",
+      "expected": null,
+      "actual": [
+        "carboxymethylcellulose sodium"
+      ],
+      "matchedName": "carboxymethylcellulose sodium",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "carboxymethylcellulose sodium",
+      "input": "Cap. carboxymethylcellulose sodium",
+      "variant": "prefix",
+      "expected": null,
+      "actual": [
+        "carboxymethylcellulose sodium"
+      ],
+      "matchedName": "carboxymethylcellulose sodium",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "carboxymethylcellulose sodium",
+      "input": "CARBOXYMETHYLCELLULOSE SODIUM",
+      "variant": "case",
+      "expected": null,
+      "actual": [
+        "carboxymethylcellulose sodium"
+      ],
+      "matchedName": "carboxymethylcellulose sodium",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "ERGOCALCIFEROL",
+      "input": "Tab. ERGOCALCIFEROL",
+      "variant": "prefix",
+      "expected": null,
+      "actual": [
+        "ergocalciferol"
+      ],
+      "matchedName": "ergocalciferol",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "ERGOCALCIFEROL",
+      "input": "  ERGOCALCIFEROL  ",
+      "variant": "spaces",
+      "expected": null,
+      "actual": [
+        "ergocalciferol"
+      ],
+      "matchedName": "ergocalciferol",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "ERGOCALCIFEROL",
+      "input": "ERGOCALCIFEROL",
+      "variant": "case",
+      "expected": null,
+      "actual": [
+        "ergocalciferol"
+      ],
+      "matchedName": "ergocalciferol",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "House Dust",
+      "input": "Tab. House Dust",
+      "variant": "prefix",
+      "expected": null,
+      "actual": [
+        "house dust"
+      ],
+      "matchedName": "house dust",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "House Dust",
+      "input": "Cap. House Dust",
+      "variant": "prefix",
+      "expected": null,
+      "actual": [
+        "house dust"
+      ],
+      "matchedName": "house dust",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "House Dust",
+      "input": "HOUSE DUST",
+      "variant": "case",
+      "expected": null,
+      "actual": [
+        "house dust"
+      ],
+      "matchedName": "house dust",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "Isopropyl Alcohol",
+      "input": "Cap. Isopropyl Alcohol",
+      "variant": "prefix",
+      "expected": null,
+      "actual": [
+        "isopropyl alcohol"
+      ],
+      "matchedName": "isopropyl alcohol",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "Isopropyl Alcohol",
+      "input": "ISOPROPYL ALCOHOL",
+      "variant": "case",
+      "expected": null,
+      "actual": [
+        "isopropyl alcohol"
+      ],
+      "matchedName": "isopropyl alcohol",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "NITRIC ACID",
+      "input": "NITRIC ACID 500 mg",
+      "variant": "strength",
+      "expected": null,
+      "actual": [
+        "nitric acid"
+      ],
+      "matchedName": "nitric acid",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "NITRIC ACID",
+      "input": "  NITRIC   ACID  ",
+      "variant": "spaces",
+      "expected": null,
+      "actual": [
+        "nitric acid"
+      ],
+      "matchedName": "nitric acid",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "NITRIC ACID",
+      "input": "NITRIC ACID",
+      "variant": "case",
+      "expected": null,
+      "actual": [
+        "nitric acid"
+      ],
+      "matchedName": "nitric acid",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    },
+    {
+      "brand": "NORETHINDRONE",
+      "input": "NORETHINDRONE 650 mg",
+      "variant": "strength",
+      "expected": null,
+      "actual": [
+        "norethindrone"
+      ],
+      "matchedName": "norethindrone",
+      "method": "exact",
+      "score": 1,
+      "failure": "wrong-match"
+    }
+  ]
+}

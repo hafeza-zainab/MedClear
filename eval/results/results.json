@@ -1,0 +1,54 @@
+{
+  "task": "noisy medicine-name matching and abstention against a fixed openFDA brand snapshot",
+  "seed": 42,
+  "config": {
+    "threshold": 0.9,
+    "margin": 0.25
+  },
+  "splitSizes": {
+    "train": 1690,
+    "dev": 416,
+    "heldout-known": 453,
+    "heldout-unknown": 441
+  },
+  "exampleCounts": {
+    "heldoutRecords": 2682,
+    "knownRecords": 1359,
+    "unknownRecords": 1323
+  },
+  "snapshotDate": "2026-11-26T09:45:36.178Z",
+  "snapshotBrands": 3000,
+  "gitCommit": "6ba22e3be63cb41473201bd2188b30f8cb6fe71b",
+  "runDate": "2026-11-28T14:56:04.469Z",
+  "headline": {
+    "moduleCorrectDecisionRate": 0.9500372856077554,
+    "module95PercentBootstrapCI": [
+      0.9388516032811335,
+      0.9612229679343773
+    ],
+    "baselineCorrectDecisionRate": 0.5727069351230425,
+    "baseline95PercentBootstrapCI": [
+      0.5413870246085011,
+      0.6036539895600298
+    ]
+  },
+  "module": {
+    "correct": 2548,
+    "wrongMatches": 56,
+    "wrongMatchRate": 0.020879940343027592,
+    "missedKnown": 78,
+    "missedRateAmongKnown": 0.05739514348785872
+  },
+  "baseline": {
+    "correct": 1536,
+    "wrongMatches": 9,
+    "wrongMatchRate": 0.003355704697986577,
+    "missedKnown": 1137,
+    "missedRateAmongKnown": 0.8366445916114791
+  },
+  "ciResamples": 1000,
+  "bootstrapUnit": "brand clusters; all variants for each sampled brand move together",
+  "wrongMatchesOnIngredientAliasInputs": 20,
+  "wrongMatchDefinition": "Any non-null ingredient set that differs from the expected set, including any assertion for an unknown held-out brand.",
+  "missedDefinition": "Abstention on a held-out-known brand; denominator is held-out-known records."
+}

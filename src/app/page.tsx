@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import DemoStartButton from "@/components/demo-start-button";
+import NameLookup from "@/components/name-lookup";
 
 export default function Home() {
   return (
@@ -71,6 +72,8 @@ export default function Home() {
           <article><span>03</span><h3>Plan with confidence</h3><p>Review a daily schedule, then confirm it with your care team.</p></article>
         </div>
       </section>
+
+      <NameLookup />
 
       <footer className="site-footer">
         <span>MedClear is for information only. Always confirm with your doctor or pharmacist.</span>

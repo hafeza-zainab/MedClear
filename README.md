@@ -1,3 +1,28 @@
+## AI for Medicine hackathon: summary
+
+MedClear provides plain-language prescription information in English, Spanish, and French; it gives general information only and never replaces a doctor or pharmacist.
+
+| System | Correct decisions (95% CI) | Wrong-match rate | Missed-known rate |
+| --- | ---: | ---: | ---: |
+| Normalizer module | 95.00% (2,548/2,682; 93.89%–96.12%) | 2.09% (56/2,682) | 5.74% (78/1,359) |
+| Exact lowercased, trimmed baseline | 57.27% (1,536/2,682; 54.14%–60.37%) | 0.34% (9/2,682) | 83.66% (1,137/1,359) |
+
+The held-out wrong-match rate of 2.09% exceeded the 2% dev ceiling.
+
+Not evaluated: real prescription photos, the app's languages, the LLM, the interaction check, or the integrated `/api/check` route.
+
+Rerun from the repository root after installing dependencies:
+
+```bash
+npm install
+npm run eval:selftest
+npm run eval:final
+```
+
+Local route integration: run `npm run build` then `npm run eval:integration` to exercise `/api/check` against a local provider-contract stub; it does not verify the live LLM. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+Read [Evaluation and limitations](docs/EVALUATION_AND_LIMITATIONS.md) and [Attribution](ATTRIBUTION.md). Pre-existing work is marked by the [`pre-medicine` tag](https://github.com/hafeza-zainab/MedClear/tree/pre-medicine).
+
 # MedClear
 
 MedClear is a hackathon project for the **AI x Healthcare** theme. It helps people understand visible information on a prescription or medicine package, review a simple daily plan, and identify questions they may want to ask a pharmacist.
@@ -73,13 +98,17 @@ MedClear accepts a photo and asks a vision-capable language model to extract onl
 
 Analysis requests use up to 40 seconds per upstream call and a 70-second total budget. Render web services support long-running HTTP responses (up to 100 minutes), so Render's proxy timeout is not shorter than this route budget. The request logs show the model, resized image byte count, elapsed time, finish reason, and timeout status; they never include the API key or image bytes.
 
+## Name lookup
+
+The landing page has a provider-free name lookup for two to six typed medicine names. It uses no LLM, makes no third-party request, and does not store the names. Its API wraps the same `matchMedicine` and `findDuplicateIngredients` functions, full openFDA snapshot dictionary, and unchanged threshold and margin used by the evaluated matcher. The dictionary is a sample of 3,000 US brand names plus ingredient names, so many common names may not be recognized. The UI itself has not been evaluated. The Spanish and French strings for the name lookup were written with AI and reviewed by a second AI model; they have not been reviewed by native speakers. MedClear gives general information only and never replaces a doctor or pharmacist.
+
 The routes call `{LLM_BASE_URL}/chat/completions`. Image input uses the OpenAI-compatible `image_url` content format with a base64 data URL. `LLM_BASE_URL` and `LLM_MODEL` are required; the server fails at startup with a clear error if either is missing.
 
 To diagnose the analyze request locally, start `npm run dev` and in another terminal run `node scripts/test-analyze-route.mjs`. The script sends the fictional JPEG at `scripts/fixtures/test-prescription.jpg` and prints the parsed medicine count on success. On upstream failures it prints only the sanitized status and response body; route diagnostics are enabled only in development.
 
 ## Narrated demo audio
 
-The demo captions and narration script share `src/data/demo-scenes.json`. Narration is English only; the language scene shows localized on-screen text without speaking it. The default `NARRATION_SOURCE=external` mode uses the audio files in `public/audio/` and skips generated-audio manifest checks during builds. For each scene, the tour tries `scene_01.mp3` through `scene_10.mp3`, then the matching `.m4a`, then `.wav`. Keep the two-digit scene names so they match the scene IDs. Audio URLs include a version query to bust browser and CDN caches. The supplied external scene audio is committed with the app, so watching the demo needs neither Python nor an internet connection.
+The demo captions and narration script share `src/data/demo-scenes.json`. Narration is English only; the language scene shows localized on-screen text without speaking it. The default `NARRATION_SOURCE=external` mode uses the audio files in `public/audio/` and skips generated-audio manifest checks during builds. For each scene, the tour tries `<scene-id>.mp3`, then `<scene-id>.m4a`, then `<scene-id>.wav`. Keep the two-digit scene names so they match the scene IDs. Audio URLs include a version query to bust browser and CDN caches. The supplied external scene audio is committed with the app, so watching the demo needs neither Python nor an internet connection. Scene 11 adds a narrated name-lookup example, generated with the existing `edge-tts` script and voice; see [`ATTRIBUTION.md`](ATTRIBUTION.md) for provenance.
 
 To generate or update the narration MP3s, use Python and install the development-only dependency:
 
@@ -130,3 +159,33 @@ Open `medclear-code-submission.html` in a browser, press **Ctrl+P**, choose **Sa
 ## Disclaimer
 
 **MedClear is for information only. Always confirm with your doctor or pharmacist.** Never use MedClear to diagnose a condition, start/stop a medicine, or change a dose. If you are worried about a medicine or have urgent symptoms, contact a qualified healthcare professional.
+
+## Evaluation
+
+The standalone evaluation measures medicine-name matching and abstention against a committed 3,000-brand openFDA snapshot. It uses seed 42 and synthetic text variants as a proxy for photo quality, not real photos. It does not evaluate the app's LLM explanations or interaction check. The snapshot makes final evaluation runs offline and reproducible.
+
+Latest held-out results: module 95.00% correct (95% brand-clustered CI 93.89%–96.12%), 2.09% wrong-match, and 5.74% missed-known; baseline 57.27% (CI 54.14%–60.37%), 0.34% wrong-match, and 83.66% missed-known. The held-out wrong-match rate exceeded the 2% dev constraint. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+The eval scripts run with `node --experimental-strip-types`, which requires Node 22.6 or newer. Tested on Node v24.22.1 on Windows PowerShell; a `MODULE_TYPELESS_PACKAGE_JSON` warning is printed and is harmless. Run:
+
+```bash
+npm run eval:selftest
+npm run eval:dev
+npm run eval:tune
+npm run eval:final
+npm run eval:demo
+```
+
+`eval:demo` shows a hand-typed illustrative example and is not evidence of evaluation performance. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+`eval:tune` uses only the dev split and writes `eval/config.json`. `eval:final` reads that config, scores the held-out split, and writes `eval/results/results.json`, `eval/results/results.md`, and `eval/results/failures.json`. To refresh the public data snapshot, run `npm run eval:fetch`; that command needs network access and replaces the snapshot. See [Evaluation and limitations](docs/EVALUATION_AND_LIMITATIONS.md) for metrics, failures, and scope. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+## AI tool disclosure
+
+OpenAI Codex wrote the module, eval scripts and docs under my direction; I reviewed them.
+
+## Hackathon update
+
+Pre-existing work = everything up to tag `pre-medicine`. New work = the standalone normalizer module, `eval/`, `docs/`, and `ATTRIBUTION.md`, followed by additive integration in the live duplicate-check route. MedClear gives general information only and never replaces a doctor or pharmacist.
+
+The live duplicate check now uses an additive, fail-soft name matcher by default; set `ENABLE_NAME_MATCHER=false` to disable it. It uses the US openFDA snapshot and may add a false duplicate alert. MedClear gives general information only and never replaces a doctor or pharmacist.
