@@ -7,7 +7,7 @@ import { getLanguage, LANGUAGES } from "@/lib/languages";
 
 const PACE = 1.25;
 const SCENE_GAP_MS = 700;
-const AUDIO_VERSION = "external-2026-12-02-2";
+const AUDIO_VERSION = "external-2026-12-03-2";
 const AUDIO_SOURCES = [
   { extension: "mp3", type: "audio/mpeg" },
   { extension: "m4a", type: "audio/mp4" },
@@ -15,7 +15,7 @@ const AUDIO_SOURCES = [
 ] as const;
 const TOUR_KEY = "medclear-demo-tour-state";
 const MUTE_KEY = "medclear-demo-muted";
-const NO_AUDIO_FALLBACK_MS = [2200, 9000, 1700, 1200, 2000, 1500, 2200, 1700, 1700, 2200, 2000];
+const NO_AUDIO_FALLBACK_MS = [2200, 9000, 7500, 1700, 1200, 2000, 1500, 2200, 1700, 1700, 2200, 2000];
 const TOUR_STORAGE_KEYS = ["medclear-analysis", "medclear-demo"] as const;
 
 type Scene = (typeof scenes)[number];
@@ -107,6 +107,13 @@ function selectValue(element: HTMLElement, value: string) {
   const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set;
   setter?.call(element, value);
   element.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function setTextareaValue(element: HTMLElement, value: string) {
+  if (!(element instanceof HTMLTextAreaElement)) throw new Error("Tour name lookup input is not a textarea.");
+  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
+  setter?.call(element, value);
+  element.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
 export default function DemoTour() {
@@ -246,10 +253,19 @@ export default function DemoTour() {
     } else if (sceneId === "scene_11") {
       router.push("/");
       focusOn(await waitFor("#name-lookup-title", signal));
-      click(await waitFor(".name-lookup-examples button:first-child", signal));
+      click(await waitFor(".name-lookup-examples button:nth-child(2)", signal));
       focusOn(await waitFor("#name-lookup-names", signal));
       click(await waitFor(".name-lookup-submit", signal));
       focusOn(await waitFor(".name-lookup-warning", signal));
+    } else if (sceneId === "scene_12") {
+      router.push("/");
+      focusOn(await waitFor("#name-lookup-title", signal));
+      setTextareaValue(
+        await waitFor("#name-lookup-names", signal),
+        "Unlisted Demo Medicine 2049\nTheraflu ExpressMax Severe Cold and Flu Caplets",
+      );
+      click(await waitFor(".name-lookup-submit", signal));
+      focusOn(await waitFor(".name-lookup-unrecognized", signal));
     } else if (sceneId === "scene_02") {
       router.push("/scan");
       focusOn(await waitFor('[data-tour="scan-preview"]', signal));

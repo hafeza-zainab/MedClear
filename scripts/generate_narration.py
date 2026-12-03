@@ -195,8 +195,8 @@ async def generate_scene_11_wav(edge_tts) -> None:
     scene = next((item for item in scenes if item.get("id") == "scene_11"), None)
     if not scene or not scene.get("speech"):
         raise SystemExit("scene_11 with speech text was not found in demo-scenes.json.")
-    if scene.get("caption") != scene["speech"]:
-        raise SystemExit("scene_11 caption and speech must match exactly.")
+    if not scene.get("caption") or not scene.get("speech"):
+        raise SystemExit("scene_11 must have both caption and speech text.")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     mp3_output = OUTPUT_DIR / "scene_11.trimmed.mp3"

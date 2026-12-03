@@ -6,8 +6,13 @@
   },
   {
     "id": "scene_11",
-    "caption": "The name lookup shows active ingredients from medicine names. These two sample names share acetaminophen. This is not a safety check; ask your pharmacist.",
-    "speech": "The name lookup shows active ingredients from medicine names. These two sample names share acetaminophen. This is not a safety check; ask your pharmacist."
+    "caption": "A one-letter typo still matches (fuzzy match). Shared ingredient: acetaminophen. Ask your pharmacist.",
+    "speech": "A one-letter typo still matches by fuzzy matching. The shared ingredient is acetaminophen. Ask your pharmacist."
+  },
+  {
+    "id": "scene_12",
+    "caption": "Unknown names are not guessed. Not recognized means unknown, not safe.",
+    "speech": "Unknown names are not guessed. Not recognized means unknown, not safe."
   },
   {
     "id": "scene_02",
@@ -36,13 +41,13 @@
   },
   {
     "id": "scene_07",
-    "caption": "The sample safety check shows two products may share an ingredient. Ask your pharmacist to check both labels before you use both medicines together.",
-    "speech": "The sample safety check shows two products may share an ingredient. Ask your pharmacist to check both labels before you use both medicines together."
+    "caption": "Static sample warnings from the original app. Not produced by the name matcher and not evaluated.",
+    "speech": "These are static sample warnings from the original app. They are not produced by the name matcher and were not evaluated. Ask your pharmacist."
   },
   {
     "id": "scene_08",
-    "caption": "The sample also flags medicines that may not mix well. Ask your pharmacist about this warning, and follow the original instructions. Do not change how you take any medicine based on this.",
-    "speech": "The sample also flags medicines that may not mix well. Ask your pharmacist about this warning, and follow the original instructions. Do not change how you take any medicine based on this."
+    "caption": "The possible interaction is also a static sample warning, not produced by the name matcher and not evaluated. Ask your pharmacist.",
+    "speech": "This possible interaction is also a static sample warning. The name matcher did not produce it, and it was not evaluated. Ask your pharmacist."
   },
   {
     "id": "scene_09",
