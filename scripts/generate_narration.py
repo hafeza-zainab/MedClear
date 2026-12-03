@@ -201,7 +201,7 @@ async def generate_scene_11_wav(edge_tts) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     mp3_output = OUTPUT_DIR / "scene_11.trimmed.mp3"
     wav_output = OUTPUT_DIR / "scene_11.wav"
-    scene_11_voice = "en-IN-NeerjaNeural"
+    scene_11_voice = VOICE
     await generate_clip(edge_tts, prepare_speech(scene["speech"]), scene_11_voice, mp3_output)
     try:
         import imageio_ffmpeg

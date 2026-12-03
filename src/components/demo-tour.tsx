@@ -7,7 +7,7 @@ import { getLanguage, LANGUAGES } from "@/lib/languages";
 
 const PACE = 1.25;
 const SCENE_GAP_MS = 700;
-const AUDIO_VERSION = "external-2026-11-12-1";
+const AUDIO_VERSION = "external-2026-12-02-2";
 const AUDIO_SOURCES = [
   { extension: "mp3", type: "audio/mpeg" },
   { extension: "m4a", type: "audio/mp4" },
