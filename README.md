@@ -33,6 +33,10 @@ MedClear is a hackathon project for the **AI x Healthcare** theme. It helps peop
 
 > Live scans use Google’s free Gemini API and can occasionally be slow, rate-limited or unavailable. If that happens, use ▶ Watch demo or Open sample results to see the complete flow.
 
+## Privacy
+
+Live scans send each uploaded image to the Google Gemini API using the model configured by `LLM_MODEL`. MedClear does not store the image bytes; extracted analysis is held in an in-process cache for up to one hour. The live demo uses an unpaid Gemini API key. Under Google's [Gemini API terms for unpaid services](https://ai.google.dev/gemini-api/terms), submitted content and responses may be used to improve Google products, human reviewers may read or process API inputs and outputs, and developers are told not to submit sensitive, confidential, or personal information. Please do not upload real prescriptions to the live demo; use the built-in sample mode. A production version would need a paid, data-protected tier and a clear in-app privacy notice. MedClear gives general information only and never replaces a doctor or pharmacist.
+
 ## Problem
 
 Prescription instructions and medicine packaging can be difficult to read or understand, especially when a person is managing several medicines or needs an explanation in a familiar language.
